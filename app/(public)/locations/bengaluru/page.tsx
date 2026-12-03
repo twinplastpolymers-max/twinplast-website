@@ -10,10 +10,8 @@ import { CtaBanner } from '@/components/shared/CtaBanner';
 export const metadata: Metadata = buildPublicMetadata({
   title: 'PP Corrugated Sheet Manufacturer in Bengaluru',
   description:
-    'Twinplast Polymers supplies high-grade PP Corrugated Sheets, ESD Anti-Static Fluted Sheets, Sunpack Boards, Layer Pads, and Floor Protection Sheets to electronics, aerospace, and manufacturing hubs in Bengaluru, Peenya, and Bommasandra.',
+    'Direct manufacturer supply of PP corrugated, ESD anti-static, Sunpack, layer pad & floor protection sheets for electronics and industry in Bengaluru.',
   path: '/locations/bengaluru',
-  twitterDescription:
-    'Direct manufacturer supply of PP fluted sheets, ESD conductive packaging, and floor protection rolls across Bengaluru and Karnataka.',
 });
 
 const products = buildLocationProducts([

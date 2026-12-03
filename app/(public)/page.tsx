@@ -11,8 +11,12 @@ import { getOptimizedImageUrl } from '@/lib/cloudinary';
 import { getSiteUrl } from '@/lib/site';
 import {
   BRAND_NAME,
+  DEFAULT_OG_IMAGE_PATH,
+  DEFAULT_SEO_DESCRIPTION,
   LEGAL_COMPANY_NAME,
+  PRIMARY_PLANT_ADDRESS,
   PRIMARY_SEO_POSITIONING,
+  buildOrganizationLogoSchema,
   buildPublicMetadata,
 } from '@/lib/seo';
 import { JsonLd } from '@/components/shared/JsonLd';
@@ -26,8 +30,7 @@ import { WhyChooseSection } from '@/components/home/WhyChooseSection';
 import { CtaBanner } from '@/components/shared/CtaBanner';
 
 const HOME_TITLE = `${BRAND_NAME} | ${PRIMARY_SEO_POSITIONING}`;
-const HOME_DESCRIPTION =
-  'Twinplast Polymers is a PP Corrugated Sheet manufacturer and supplier in Tamil Nadu, specializing in PP corrugated sheets, layer pads, hollow sheets, Sunpack sheets and customized polypropylene products.';
+const HOME_DESCRIPTION = DEFAULT_SEO_DESCRIPTION;
 
 export const revalidate = 300;
 
@@ -86,8 +89,10 @@ export default async function HomePage() {
 
     if (settingRes) {
       const settings = settingRes as Array<{ key: string; value: unknown }>;
-      const pPhone = settings.find((s) => s.key === 'public_phone')?.value;
-      const pEmail = settings.find((s) => s.key === 'public_email')?.value;
+      const pPhone = settings.find((s) => s.key === 'primary_phone' || s.key === 'public_phone')?.value;
+      const pEmail = settings.find(
+        (s) => s.key === 'official_email' || s.key === 'primary_email' || s.key === 'public_email'
+      )?.value;
       const pAddr = settings.find((s) => s.key === 'public_address')?.value;
 
       if (typeof pPhone === 'string' && pPhone.trim()) publicPhone = pPhone.trim();
@@ -128,7 +133,7 @@ export default async function HomePage() {
   // 1. Hero Content
   const heroContent = getSec('hero');
   const heroSubheading = (heroContent.subheading as string) || (heroContent.eyebrow as string) || (heroContent.badge_text as string) || undefined;
-  const heroHeading = (heroContent.heading as string) || (heroContent.headline as string) || undefined;
+  const heroHeading = (heroContent.heading as string) || (heroContent.headline as string) || PRIMARY_SEO_POSITIONING;
   const heroShortDescription = (heroContent.short_description as string) || (heroContent.subheadline as string) || undefined;
   const heroBgRaw = (heroContent.background_image as string) || (heroContent.background_image_url as string) || heroImage || null;
   const heroBgImageUrl = heroBgRaw ? getOptimizedImageUrl(heroBgRaw, { width: 1920, quality: 'good' }) : null;
@@ -169,19 +174,31 @@ export default async function HomePage() {
     legalName: LEGAL_COMPANY_NAME,
     alternateName: ['Twinplast', LEGAL_COMPANY_NAME],
     url: getSiteUrl('/'),
-    logo: getSiteUrl('/logo.png'),
+    logo: buildOrganizationLogoSchema(),
+    image: getSiteUrl(DEFAULT_OG_IMAGE_PATH),
     description: HOME_DESCRIPTION,
     foundingDate: '2021',
     telephone: publicPhone || undefined,
     email: publicEmail || undefined,
     sameAs: sameAsLinks.length > 0 ? sameAsLinks : undefined,
+    areaServed: ['Tamil Nadu', 'Kerala', 'Karnataka', 'India'],
+    ...(publicPhone || publicEmail
+      ? {
+          contactPoint: [
+            {
+              '@type': 'ContactPoint',
+              contactType: 'sales',
+              telephone: publicPhone || undefined,
+              email: publicEmail || undefined,
+              areaServed: 'IN',
+              availableLanguage: ['en', 'ta'],
+            },
+          ],
+        }
+      : {}),
     address: {
-      '@type': 'PostalAddress',
-      streetAddress: publicAddress || 'SF.NO.1/2A1, South Sillukanpatti Village, Milavittan',
-      addressLocality: 'Thoothukudi',
-      addressRegion: 'Tamil Nadu',
-      postalCode: '628101',
-      addressCountry: 'IN',
+      ...PRIMARY_PLANT_ADDRESS,
+      streetAddress: publicAddress || PRIMARY_PLANT_ADDRESS.streetAddress,
     },
   };
 
@@ -192,6 +209,7 @@ export default async function HomePage() {
     name: BRAND_NAME,
     alternateName: ['Twinplast', LEGAL_COMPANY_NAME],
     url: getSiteUrl('/'),
+    inLanguage: 'en-IN',
     publisher: {
       '@id': `${getSiteUrl('/')}#organization`,
     },

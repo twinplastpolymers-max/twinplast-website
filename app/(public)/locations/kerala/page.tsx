@@ -10,7 +10,7 @@ import { CtaBanner } from '@/components/shared/CtaBanner';
 export const metadata: Metadata = buildPublicMetadata({
   title: 'PP Corrugated Sheet Supplier in Kerala',
   description:
-    'Twinplast Polymers supplies PP Corrugated, Hollow, Sunpack and Layer Pad sheets to packaging, textile and manufacturing businesses across Kerala from our Thoothukudi, Tamil Nadu facility.',
+    'Twinplast Polymers supplies waterproof PP corrugated, hollow, Sunpack & layer pad sheets across Kerala directly from our Thoothukudi extrusion plant.',
   path: '/locations/kerala',
 });
 

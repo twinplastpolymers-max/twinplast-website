@@ -74,46 +74,57 @@ export function ProductCarousel({ products }: ProductCarouselProps) {
         aria-label="Product Showcase Carousel"
       >
         <div className="animate-marquee-infinite flex gap-6 px-4">
-          {marqueeProducts.map((prod, idx) => (
-            <div
-              key={`${prod.id}-${idx}`}
-              className="w-[280px] sm:w-[320px] shrink-0"
-            >
-              <div className="flex flex-col h-full rounded-xl bg-white border border-slate-200/90 shadow-2xs hover:shadow-md hover:border-blue-400/80 transition-all duration-300 group/card">
-                {/* Product Image */}
-                <div className="relative w-full bg-slate-50/70 border-b border-slate-100 overflow-hidden rounded-t-xl">
-                  <ImageContainer
-                    src={prod.image_cloudinary_public_id}
-                    alt={prod.title}
-                    aspectRatio="tall"
-                    fit="cover"
-                    sizes="(max-width: 640px) 280px, 320px"
-                    unstyled
-                  />
-                </div>
+          {marqueeProducts.map((prod, idx) => {
+            const isClone = idx >= singleSet.length;
+            return (
+              <div
+                key={`${prod.id}-${idx}`}
+                aria-hidden={isClone || undefined}
+                className="w-[280px] sm:w-[320px] shrink-0"
+              >
+                <div className="flex flex-col h-full rounded-xl bg-white border border-slate-200/90 shadow-2xs hover:shadow-md hover:border-blue-400/80 transition-all duration-300 group/card">
+                  {/* Product Image */}
+                  <div className="relative w-full bg-slate-50/70 border-b border-slate-100 overflow-hidden rounded-t-xl">
+                    <ImageContainer
+                      src={prod.image_cloudinary_public_id}
+                      alt={isClone ? '' : prod.title}
+                      aspectRatio="tall"
+                      fit="cover"
+                      sizes="(max-width: 640px) 280px, 320px"
+                      unstyled
+                    />
+                  </div>
 
-                {/* Product Info */}
-                <div className="flex flex-1 flex-col p-5 space-y-2.5">
-                  <h3 className="text-base font-bold text-slate-900 group-hover/card:text-blue-600 transition-colors leading-snug">
-                    {prod.title}
-                  </h3>
-                  <p className="text-xs text-slate-500 line-clamp-2 leading-relaxed flex-1">
-                    {prod.description}
-                  </p>
-                  <div className="pt-2 border-t border-slate-100 flex justify-end">
-                    <Link
-                      href={`/products/${prod.slug}`}
-                      className="inline-flex items-center gap-1.5 text-xs font-bold text-blue-600 hover:text-blue-700 uppercase tracking-wider transition-colors"
-                      aria-label={`View details for ${prod.title}`}
-                    >
-                      <span>View Details</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </Link>
+                  {/* Product Info */}
+                  <div className="flex flex-1 flex-col p-5 space-y-2.5">
+                    {isClone ? (
+                      <div className="text-base font-bold text-slate-900 group-hover/card:text-blue-600 transition-colors leading-snug">
+                        {prod.title}
+                      </div>
+                    ) : (
+                      <h3 className="text-base font-bold text-slate-900 group-hover/card:text-blue-600 transition-colors leading-snug">
+                        {prod.title}
+                      </h3>
+                    )}
+                    <p className="text-xs text-slate-500 line-clamp-2 leading-relaxed flex-1">
+                      {prod.description}
+                    </p>
+                    <div className="pt-2 border-t border-slate-100 flex justify-end">
+                      <Link
+                        href={`/products/${prod.slug}`}
+                        tabIndex={isClone ? -1 : undefined}
+                        className="inline-flex items-center gap-1.5 text-xs font-bold text-blue-600 hover:text-blue-700 uppercase tracking-wider transition-colors"
+                        aria-label={`View details for ${prod.title}`}
+                      >
+                        <span>View Details</span>
+                        <ArrowRight className="w-3.5 h-3.5" />
+                      </Link>
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>

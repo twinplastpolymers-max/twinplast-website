@@ -3,14 +3,21 @@ import Link from 'next/link';
 import { ChevronRight } from 'lucide-react';
 import { getPublicShellData } from '@/lib/public-data';
 import { getSiteUrl } from '@/lib/site';
-import { BRAND_NAME, LEGAL_COMPANY_NAME, buildPublicMetadata } from '@/lib/seo';
+import {
+  BRAND_NAME,
+  DEFAULT_OG_IMAGE_PATH,
+  LEGAL_COMPANY_NAME,
+  PRIMARY_PLANT_ADDRESS,
+  buildOrganizationLogoSchema,
+  buildPublicMetadata,
+} from '@/lib/seo';
 import { JsonLd } from '@/components/shared/JsonLd';
 import { HomeContactSection } from '@/components/home/HomeContactSection';
 
 export const metadata: Metadata = buildPublicMetadata({
   title: 'Contact Twinplast Polymers | Request a PP Corrugated Sheet Quote',
   description:
-    'Contact Twinplast Polymers in Thoothukudi, Tamil Nadu for bulk PP Corrugated, Sunpack, Hollow, Layer Pad, Floor Protection and Box sheet enquiries and quotations.',
+    'Contact Twinplast Polymers in Thoothukudi, Tamil Nadu for bulk PP corrugated, Sunpack, hollow, layer pad & floor protection sheet quotes.',
   path: '/contact',
   absoluteTitle: true,
 });
@@ -36,24 +43,36 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
   const products = productRows.map((p) => p.title);
   const solutions = solutionRows.map((s) => s.title);
 
+  const contactPageSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'ContactPage',
+    '@id': `${getSiteUrl('/contact')}#contactpage`,
+    name: `Contact ${BRAND_NAME}`,
+    url: getSiteUrl('/contact'),
+    isPartOf: {
+      '@id': `${getSiteUrl('/')}#website`,
+    },
+    about: {
+      '@id': `${getSiteUrl('/')}#organization`,
+    },
+  };
+
   const localBusinessSchema = {
     '@context': 'https://schema.org',
     '@type': 'LocalBusiness',
     '@id': `${getSiteUrl('/')}#localbusiness`,
     name: BRAND_NAME,
     legalName: LEGAL_COMPANY_NAME,
-    url: getSiteUrl('/contact'),
-    logo: getSiteUrl('/logo.png'),
+    url: getSiteUrl('/'),
+    logo: buildOrganizationLogoSchema(),
+    image: getSiteUrl(DEFAULT_OG_IMAGE_PATH),
     description: 'Direct sales, technical specification support, and wholesale enquiries for PP corrugated sheets in Thoothukudi, Tamil Nadu.',
     telephone: publicPhone || undefined,
     email: publicEmail || undefined,
+    areaServed: ['Tamil Nadu', 'Kerala', 'Karnataka', 'India'],
     address: {
-      '@type': 'PostalAddress',
-      streetAddress: publicAddress || 'SF.NO.1/2A1, South Sillukanpatti Village, Milavittan',
-      addressLocality: 'Thoothukudi',
-      addressRegion: 'Tamil Nadu',
-      postalCode: '628101',
-      addressCountry: 'IN',
+      ...PRIMARY_PLANT_ADDRESS,
+      streetAddress: publicAddress || PRIMARY_PLANT_ADDRESS.streetAddress,
     },
     parentOrganization: {
       '@id': `${getSiteUrl('/')}#organization`,
@@ -81,7 +100,7 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
 
   return (
     <div className="flex-1 bg-white">
-      <JsonLd data={[localBusinessSchema, breadcrumbSchema]} />
+      <JsonLd data={[contactPageSchema, localBusinessSchema, breadcrumbSchema]} />
 
       {/* Server-rendered Header Banner */}
       <section className="bg-slate-900 text-white py-10 sm:py-14 px-4 sm:px-6 lg:px-8 border-b border-slate-800">

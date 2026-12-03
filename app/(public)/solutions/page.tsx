@@ -14,7 +14,7 @@ export const revalidate = 300;
 export const metadata: Metadata = buildPublicMetadata({
   title: 'PP Corrugated Sheet Solutions & Industry Applications',
   description:
-    'Explore polypropylene (PP) corrugated sheet applications across packaging, beverage layer pads, construction floor protection, advertising signage, automotive, and agriculture from Twinplast Polymers.',
+    'Explore PP corrugated sheet solutions for packaging, beverage layer pads, construction floor protection, signage, automotive & agriculture.',
   path: '/solutions',
 });
 
@@ -34,6 +34,28 @@ export default async function SolutionsPage() {
   } catch {
     industries = [];
   }
+
+  const collectionSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    '@id': `${getSiteUrl('/solutions')}#collection`,
+    name: 'PP Corrugated Sheet Solutions & Industry Applications | Twinplast Polymers',
+    url: getSiteUrl('/solutions'),
+    description:
+      'Explore PP corrugated sheet solutions for packaging, beverage layer pads, construction floor protection, signage, automotive & agriculture.',
+    isPartOf: {
+      '@id': `${getSiteUrl('/')}#website`,
+    },
+    mainEntity: {
+      '@type': 'ItemList',
+      itemListElement: industries.map((ind, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        name: ind.title,
+        url: getSiteUrl(`/solutions/${ind.id}`),
+      })),
+    },
+  };
 
   const breadcrumbSchema = {
     '@context': 'https://schema.org',
@@ -56,7 +78,7 @@ export default async function SolutionsPage() {
 
   return (
     <div className="flex-1 bg-background">
-      <JsonLd data={breadcrumbSchema} />
+      <JsonLd data={[collectionSchema, breadcrumbSchema]} />
       <div className="py-8 sm:py-16 px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-7xl">
           {/* Breadcrumb Navigation */}

@@ -9,6 +9,7 @@ import { getOptimizedImageUrl } from '@/lib/cloudinary';
 import { getSiteUrl } from '@/lib/site';
 import {
   BRAND_NAME,
+  buildOrganizationLogoSchema,
   buildPublicMetadata,
   normalizeBrandTitleSuffix,
   normalizeMetaDescription,
@@ -39,13 +40,16 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     if (!supabase) throw new Error('Public Supabase client unavailable');
     const { data: post } = await supabase
       .from('blog_posts')
-      .select('title, excerpt, content, featured_image, featured_image_cloudinary_public_id, seo_title, seo_description')
+      .select('title, excerpt, content, author, published_at, updated_at, created_at, featured_image, featured_image_cloudinary_public_id, seo_title, seo_description')
       .eq('slug', slug)
       .eq('status', 'published')
       .single() as unknown as { data: BlogPost | null };
 
     if (!post) {
-      return { title: 'Article Not Found' };
+      return {
+        title: 'Article Not Found',
+        robots: { index: false, follow: false },
+      };
     }
 
     const fullTitle = normalizeBrandTitleSuffix(post.seo_title || post.title);
@@ -63,6 +67,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       type: 'article',
       imageUrl: ogImageUrl,
       imageAlt: post.title,
+      publishedTime: post.published_at || post.created_at || undefined,
+      modifiedTime: post.updated_at || post.published_at || post.created_at || undefined,
+      authors: [post.author || BRAND_NAME],
     });
   } catch {
     return buildPublicMetadata({
@@ -113,7 +120,10 @@ export default async function BlogPostDetailPage({ params }: PageProps) {
 
   const postImageUrl = post.featured_image_cloudinary_public_id
     ? getOptimizedImageUrl(post.featured_image_cloudinary_public_id, { width: 1200, height: 630, quality: 'auto' })
-    : post.featured_image || getSiteUrl('/logo.png');
+    : post.featured_image || getSiteUrl('/og-image.png');
+
+  const authorName = (post.author || '').trim();
+  const isOrgAuthor = !authorName || /twinplast/i.test(authorName);
 
   const articleSchema = {
     '@context': 'https://schema.org',
@@ -122,20 +132,25 @@ export default async function BlogPostDetailPage({ params }: PageProps) {
     headline: post.title,
     description: normalizeMetaDescription(post.seo_description || post.excerpt || post.content, 160),
     image: postImageUrl,
+    inLanguage: 'en-IN',
     datePublished: post.published_at || post.created_at,
     dateModified: post.updated_at || post.published_at || post.created_at,
-    author: {
-      '@type': 'Person',
-      name: post.author || 'Twinplast Technical Team',
-    },
+    author: isOrgAuthor
+      ? {
+          '@type': 'Organization',
+          '@id': `${getSiteUrl('/')}#organization`,
+          name: authorName || BRAND_NAME,
+          url: getSiteUrl('/'),
+        }
+      : {
+          '@type': 'Person',
+          name: authorName,
+        },
     publisher: {
       '@type': 'Organization',
       '@id': `${getSiteUrl('/')}#organization`,
       name: BRAND_NAME,
-      logo: {
-        '@type': 'ImageObject',
-        url: getSiteUrl('/logo.png'),
-      },
+      logo: buildOrganizationLogoSchema(),
     },
     mainEntityOfPage: {
       '@type': 'WebPage',

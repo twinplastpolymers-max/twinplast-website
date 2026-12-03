@@ -4,6 +4,30 @@ import { getSiteUrl } from '@/lib/site';
 export const BRAND_NAME = 'Twinplast Polymers';
 export const LEGAL_COMPANY_NAME = 'Twinplast Polymers Private Limited';
 export const PRIMARY_SEO_POSITIONING = 'PP Corrugated Sheet Manufacturer in Tamil Nadu';
+export const DEFAULT_SEO_DESCRIPTION =
+  'Twinplast Polymers is an ISO 9001:2015 PP corrugated sheet manufacturer in Tamil Nadu supplying Sunpack, hollow sheets, layer pads & floor protection.';
+export const DEFAULT_OG_IMAGE_PATH = '/og-image.png';
+
+export const PRIMARY_PLANT_ADDRESS = {
+  '@type': 'PostalAddress',
+  streetAddress: 'SF.NO.1/2A1, South Sillukanpatti Village, Milavittan',
+  addressLocality: 'Thoothukudi',
+  addressRegion: 'Tamil Nadu',
+  postalCode: '628101',
+  addressCountry: 'IN',
+} as const;
+
+export function buildOrganizationLogoSchema() {
+  return {
+    '@type': 'ImageObject',
+    '@id': `${getSiteUrl('/')}#logo`,
+    url: getSiteUrl('/logo.png'),
+    contentUrl: getSiteUrl('/logo.png'),
+    width: 572,
+    height: 436,
+    caption: BRAND_NAME,
+  };
+}
 
 interface PublicMetadataOptions {
   /** Page-specific title segment (or full title when `absoluteTitle` is true). */
@@ -16,6 +40,9 @@ interface PublicMetadataOptions {
   imageUrl?: string;
   imageAlt?: string;
   twitterDescription?: string;
+  publishedTime?: string;
+  modifiedTime?: string;
+  authors?: string[];
 }
 
 export function normalizeMetaDescription(text: string | null | undefined, maxLength = 160): string {
@@ -43,35 +70,49 @@ export function buildPublicMetadata({
   absoluteTitle = false,
   type = 'website',
   imageUrl,
-  imageAlt = BRAND_NAME,
+  imageAlt = `${BRAND_NAME} — ${PRIMARY_SEO_POSITIONING}`,
   twitterDescription,
+  publishedTime,
+  modifiedTime,
+  authors,
 }: PublicMetadataOptions): Metadata {
   const canonicalUrl = getSiteUrl(path);
   const fullSocialTitle = absoluteTitle || title.endsWith(`| ${BRAND_NAME}`)
     ? title
     : `${title} | ${BRAND_NAME}`;
-  const resolvedImage = imageUrl || getSiteUrl('/logo.png');
-  const isDefaultLogo = !imageUrl;
+  const resolvedImage = imageUrl || getSiteUrl(DEFAULT_OG_IMAGE_PATH);
+  const isDefaultOgImage = !imageUrl;
+  const safeDescription = normalizeMetaDescription(description, 160);
+  const safeTwitterDescription = normalizeMetaDescription(twitterDescription || description, 160);
 
   return {
     title: absoluteTitle ? { absolute: title } : title,
-    description,
+    description: safeDescription,
     alternates: {
       canonical: canonicalUrl,
     },
     openGraph: {
       title: fullSocialTitle,
-      description,
+      description: safeDescription,
       url: canonicalUrl,
       siteName: BRAND_NAME,
       locale: 'en_IN',
-      type,
+      ...(type === 'article'
+        ? {
+            type: 'article' as const,
+            ...(publishedTime ? { publishedTime } : {}),
+            ...(modifiedTime ? { modifiedTime } : {}),
+            ...(authors && authors.length > 0 ? { authors } : {}),
+          }
+        : {
+            type: 'website' as const,
+          }),
       images: [
-        isDefaultLogo
+        isDefaultOgImage
           ? {
               url: resolvedImage,
-              width: 572,
-              height: 436,
+              width: 1200,
+              height: 630,
               alt: imageAlt,
             }
           : {
@@ -83,7 +124,7 @@ export function buildPublicMetadata({
     twitter: {
       card: 'summary_large_image',
       title: fullSocialTitle,
-      description: twitterDescription || description,
+      description: safeTwitterDescription,
       images: [resolvedImage],
     },
   };

@@ -15,7 +15,7 @@ export const revalidate = 300;
 export const metadata: Metadata = buildPublicMetadata({
   title: 'PP Corrugated Sheets & Polypropylene Products',
   description:
-    'Explore PP Corrugated, Sunpack, Hollow, Layer Pad, Floor Protection and PP Corrugated Box sheets manufactured by Twinplast Polymers for industrial packaging and signage applications.',
+    'Explore PP corrugated, Sunpack, hollow, layer pad, floor protection & box sheets manufactured by Twinplast Polymers for packaging and signage.',
   path: '/products',
 });
 
@@ -41,6 +41,28 @@ export default async function ProductsCatalogPage() {
     hasDbError = true;
   }
 
+  const collectionSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    '@id': `${getSiteUrl('/products')}#collection`,
+    name: 'PP Corrugated Sheets & Polypropylene Products | Twinplast Polymers',
+    url: getSiteUrl('/products'),
+    description:
+      'Explore PP corrugated, Sunpack, hollow, layer pad, floor protection & box sheets manufactured by Twinplast Polymers for packaging and signage.',
+    isPartOf: {
+      '@id': `${getSiteUrl('/')}#website`,
+    },
+    mainEntity: {
+      '@type': 'ItemList',
+      itemListElement: products.map((prod, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        name: prod.title,
+        url: getSiteUrl(`/products/${prod.slug}`),
+      })),
+    },
+  };
+
   const breadcrumbSchema = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
@@ -62,7 +84,7 @@ export default async function ProductsCatalogPage() {
 
   return (
     <div className="flex-1 bg-background">
-      <JsonLd data={breadcrumbSchema} />
+      <JsonLd data={[collectionSchema, breadcrumbSchema]} />
       <div className="py-10 px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-7xl">
           {/* Breadcrumb Navigation */}
@@ -87,7 +109,7 @@ export default async function ProductsCatalogPage() {
           {/* Database Content Check - Graceful B2B Empty State */}
           {products.length === 0 || hasDbError ? (
             <div className="rounded-2xl border border-surface-border bg-slate-50 dark:bg-slate-900/50 p-8 sm:p-12 text-center max-w-2xl mx-auto my-12 space-y-4">
-              <h3 className="text-lg font-bold text-foreground">Catalog Updating</h3>
+              <h2 className="text-lg font-bold text-foreground">Catalog Updating</h2>
               <p className="text-sm text-muted leading-relaxed max-w-md mx-auto">
                 We are currently updating our product catalog. To inquire about PP Corrugated, Sunpack, Hollow, Layer Pad, or Floor Protection sheets, contact our sales department directly.
               </p>

@@ -212,7 +212,7 @@ export function ContactForm({ phone, email, address }: ContactFormProps) {
                 </div>
                 <div className="text-sm text-muted leading-relaxed">
                   <span className="text-[10px] font-bold uppercase tracking-widest text-muted block mb-0.5">Physical Address</span>
-                  <strong className="text-foreground font-semibold block">Twinplast Polymers Pvt. Ltd.</strong>
+                  <strong className="text-foreground font-semibold block">Twinplast Polymers Private Limited</strong>
                   <p>{address}</p>
                 </div>
               </div>
