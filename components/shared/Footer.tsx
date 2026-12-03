@@ -218,15 +218,17 @@ export function Footer({ publicPhone, whatsappNumber, publicEmail, publicAddress
           {/* Mobile Bottom Bar */}
           <div className="pt-2 text-center space-y-2">
             <p className="text-[11px] text-slate-500">
-              &copy; {currentYear} Twinplast Polymers Pvt. Ltd. All Rights Reserved.
+              &copy; {currentYear} Twinplast Polymers Private Limited. All Rights Reserved.
             </p>
             <div>
-              <Link
+              <a
                 href="https://www.ekodrix.com/"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="text-[11px] text-slate-500 hover:text-white transition-colors inline-flex items-center gap-1 justify-center"
               >
                 Crafted with love by <span className="inline-flex items-center font-semibold text-slate-400">Ek<Image src="/ekodrix-logo.png" alt="o" width={12} height={12} className="mx-0.5 inline-block rounded-full align-middle" />drix</span>
-              </Link>
+              </a>
             </div>
           </div>
 
@@ -364,15 +366,17 @@ export function Footer({ publicPhone, whatsappNumber, publicEmail, publicAddress
         <div className="border-t border-slate-800/80">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4">
             <p className="text-xs text-slate-500">
-              &copy; {currentYear} Twinplast Polymers Pvt. Ltd. All Rights Reserved.
+              &copy; {currentYear} Twinplast Polymers Private Limited. All Rights Reserved.
             </p>
             <div className="flex gap-4">
-              <Link
+              <a
                 href="https://www.ekodrix.com/"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="text-xs text-slate-500 hover:text-white transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent rounded px-0.5 inline-flex items-center gap-1"
               >
                 Crafted with love by <span className="inline-flex items-center font-semibold">Ek<Image src="/ekodrix-logo.png" alt="o" width={14} height={14} className="mx-0.5 inline-block rounded-full align-middle" />drix</span>
-              </Link>
+              </a>
             </div>
           </div>
         </div>

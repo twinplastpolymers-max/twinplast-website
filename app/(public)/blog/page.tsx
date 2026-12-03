@@ -14,7 +14,7 @@ export const revalidate = 300;
 export const metadata: Metadata = buildPublicMetadata({
   title: 'Blog & Technical Guides on PP Corrugated Sheets',
   description:
-    'Read articles, technical guides, and industry updates on PP corrugated sheets, Sunpack boards, structural protection, and industrial packaging from Twinplast Polymers.',
+    'Read technical guides and industry insights on PP corrugated sheets, Sunpack boards, floor protection & industrial packaging from Twinplast Polymers.',
   path: '/blog',
 });
 
@@ -109,7 +109,7 @@ export default async function BlogListingPage() {
           {posts.length === 0 || hasDbError ? (
             <div className="rounded-2xl border border-slate-200 bg-white p-8 sm:p-12 text-center max-w-xl mx-auto my-8 space-y-4 shadow-xs">
               <BookOpen className="w-12 h-12 text-blue-600/60 mx-auto" />
-              <h3 className="text-lg font-bold text-slate-900">Articles Coming Soon</h3>
+              <h2 className="text-lg font-bold text-slate-900">Articles Coming Soon</h2>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                 We are preparing in-depth technical guides and application studies. In the meantime, explore our manufactured polymer product catalog or request technical specifications directly.
               </p>

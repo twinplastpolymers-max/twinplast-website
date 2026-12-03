@@ -41,7 +41,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       .single() as unknown as { data: Product | null };
 
     if (!product) {
-      return { title: 'Product Not Found' };
+      return {
+        title: 'Product Not Found',
+        robots: { index: false, follow: false },
+      };
     }
 
     const ogImageUrl = product.image_cloudinary_public_id
@@ -101,7 +104,9 @@ export default async function ProductDetailPage({ params }: PageProps) {
     description: product.description,
     image: productImageUrl,
     url: getSiteUrl(`/products/${product.slug}`),
+    sku: product.slug,
     category: product.category,
+    material: 'Polypropylene (PP)',
     brand: {
       '@type': 'Brand',
       name: BRAND_NAME,

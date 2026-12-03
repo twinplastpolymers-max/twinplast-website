@@ -10,10 +10,8 @@ import { CtaBanner } from '@/components/shared/CtaBanner';
 export const metadata: Metadata = buildPublicMetadata({
   title: 'PP Corrugated Sheet Manufacturer in Kochi',
   description:
-    'Twinplast Polymers manufactures 100% waterproof PP Corrugated Sheets, PP Layer Pads, Sunpack Boards, and Floor Protection Sheets for seafood, beverage, pharmaceutical, and construction industries across Kochi, Ernakulam, and Kerala.',
+    '100% waterproof PP corrugated sheets, seafood & beverage layer pads, Sunpack boards & floor protection supplied directly across Kochi and Ernakulam.',
   path: '/locations/kochi',
-  twitterDescription:
-    'Direct manufacturer supply of waterproof PP fluted sheets, seafood layer pads, and Sunpack printing sheets in Kochi and Ernakulam.',
 });
 
 const products = buildLocationProducts([

@@ -77,37 +77,51 @@ export function Header({ publicPhone, secondaryPhone, whatsappNumber, publicEmai
     return pathname === href || pathname.startsWith(`${href}/`);
   };
 
-  const fbUrl = socialLinks?.facebook?.trim() || 'https://facebook.com';
-  const igUrl = socialLinks?.instagram?.trim() || 'https://instagram.com';
-  const twUrl = socialLinks?.twitter?.trim() || 'https://twitter.com';
-  const ytUrl = socialLinks?.youtube?.trim() || 'https://youtube.com';
+  const GENERIC_SOCIAL_DOMAINS = new Set([
+    'https://facebook.com',
+    'https://www.facebook.com',
+    'https://instagram.com',
+    'https://www.instagram.com',
+    'https://twitter.com',
+    'https://www.twitter.com',
+    'https://x.com',
+    'https://www.x.com',
+    'https://youtube.com',
+    'https://www.youtube.com',
+  ]);
+
+  const cleanSocialUrl = (url?: string) => {
+    const trimmed = (url || '').trim().replace(/\/+$/, '');
+    if (!trimmed || GENERIC_SOCIAL_DOMAINS.has(trimmed.toLowerCase())) return '';
+    return trimmed;
+  };
 
   const socialLinksList = [
     {
       label: 'Facebook',
-      href: fbUrl,
+      href: cleanSocialUrl(socialLinks?.facebook),
       icon: <FacebookIcon />,
       hoverColor: 'hover:bg-[#1877F2]',
     },
     {
       label: 'Instagram',
-      href: igUrl,
+      href: cleanSocialUrl(socialLinks?.instagram),
       icon: <InstagramIcon />,
       hoverColor: 'hover:bg-[#E1306C]',
     },
     {
       label: 'Twitter',
-      href: twUrl,
+      href: cleanSocialUrl(socialLinks?.twitter),
       icon: <TwitterIcon />,
       hoverColor: 'hover:bg-slate-800',
     },
     {
       label: 'YouTube',
-      href: ytUrl,
+      href: cleanSocialUrl(socialLinks?.youtube),
       icon: <YouTubeIcon />,
       hoverColor: 'hover:bg-[#FF0000]',
     },
-  ];
+  ].filter((item) => Boolean(item.href));
 
   return (
     <header className="sticky top-0 z-50 w-full shadow-sm">

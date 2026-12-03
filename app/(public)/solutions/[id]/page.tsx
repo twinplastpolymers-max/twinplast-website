@@ -41,7 +41,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       .maybeSingle() as unknown as { data: Industry | null };
 
     if (!industry) {
-      return { title: 'Solution Not Found' };
+      return {
+        title: 'Solution Not Found',
+        robots: { index: false, follow: false },
+      };
     }
 
     const ogImageUrl = industry.image_cloudinary_public_id
@@ -107,12 +110,18 @@ export default async function SolutionDetailPage({ params }: PageProps) {
     notFound();
   }
 
+  const solutionImageUrl = industry.image_cloudinary_public_id
+    ? getOptimizedImageUrl(industry.image_cloudinary_public_id, { width: 1200, height: 630, quality: 'auto' })
+    : industry.image_url || getSiteUrl('/og-image.png');
+
   const solutionSchema = {
     '@context': 'https://schema.org',
     '@type': 'Service',
     '@id': `${getSiteUrl(`/solutions/${industry.id}`)}#service`,
     name: industry.title,
     description: industry.description,
+    image: solutionImageUrl,
+    areaServed: ['Tamil Nadu', 'Kerala', 'Karnataka', 'India'],
     provider: {
       '@type': 'Organization',
       '@id': `${getSiteUrl('/')}#organization`,
@@ -155,7 +164,7 @@ export default async function SolutionDetailPage({ params }: PageProps) {
         <div className="mx-auto max-w-7xl">
           
           {/* Breadcrumb Navigation */}
-          <nav className="mb-6 flex items-center gap-2 text-xs text-slate-500 font-medium">
+          <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-2 text-xs text-slate-500 font-medium">
             <Link href="/" className="hover:text-[#1a1464] transition-colors">Home</Link>
             <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
             <Link href="/solutions" className="hover:text-[#1a1464] transition-colors">Solutions</Link>

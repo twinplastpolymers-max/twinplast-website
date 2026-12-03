@@ -10,10 +10,8 @@ import { CtaBanner } from '@/components/shared/CtaBanner';
 export const metadata: Metadata = buildPublicMetadata({
   title: 'PP Corrugated Sheet Manufacturer in Chennai',
   description:
-    'Twinplast Polymers supplies premium PP Corrugated Sheets, Sunpack Boards, Hollow Sheets, Layer Pads, and Floor Protection Sheets to automotive, electronics, and export industries in Chennai, Sriperumbudur, and Oragadam.',
+    'Factory-direct PP corrugated, Sunpack, hollow, layer pad & floor protection sheets for automotive and industrial hubs in Chennai, Sriperumbudur & Oragadam.',
   path: '/locations/chennai',
-  twitterDescription:
-    'Twinplast Polymers supplies premium PP Corrugated Sheets, Sunpack Boards, Hollow Sheets, Layer Pads, and Floor Protection Sheets to automotive and industrial hubs across Chennai.',
 });
 
 const products = buildLocationProducts([

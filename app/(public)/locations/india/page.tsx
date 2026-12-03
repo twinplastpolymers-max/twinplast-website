@@ -10,10 +10,8 @@ import { CtaBanner } from '@/components/shared/CtaBanner';
 export const metadata: Metadata = buildPublicMetadata({
   title: 'PP Corrugated Sheet Manufacturer in India',
   description:
-    'Twinplast Polymers is a direct polypropylene (PP) extrusion manufacturer in India producing PP Corrugated Sheets, Sunpack Boards, Hollow Sheets, Layer Pads, and Floor Protection Sheets (200–1500 GSM, 2–10 mm).',
+    'Twinplast Polymers manufactures PP corrugated, Sunpack, hollow, layer pad & floor protection sheets (200–1500 GSM, 2–10 mm) with pan-India supply.',
   path: '/locations/india',
-  twitterDescription:
-    'Twinplast Polymers is a direct polypropylene (PP) extrusion manufacturer in India producing PP Corrugated Sheets, Sunpack Boards, Hollow Sheets, Layer Pads, and Floor Protection Sheets.',
 });
 
 const products = buildLocationProducts([

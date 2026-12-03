@@ -10,7 +10,7 @@ import { CtaBanner } from '@/components/shared/CtaBanner';
 export const metadata: Metadata = buildPublicMetadata({
   title: 'PP Corrugated Sheet Factory & Supplier in Tamil Nadu',
   description:
-    'Twinplast Polymers manufactures PP Corrugated, Sunpack, Hollow, Layer Pad, Floor Protection and Box sheets in Thoothukudi, Tamil Nadu, serving customers across South India.',
+    'Twinplast Polymers manufactures PP corrugated, Sunpack, hollow, layer pad & floor protection sheets in Thoothukudi, Tamil Nadu across South India.',
   path: '/locations/tamil-nadu',
 });
 

@@ -10,10 +10,8 @@ import { CtaBanner } from '@/components/shared/CtaBanner';
 export const metadata: Metadata = buildPublicMetadata({
   title: 'PP Corrugated Sheet Manufacturer in Thoothukudi & Madurai',
   description:
-    'Twinplast Polymers operates high-capacity extrusion lines in Thoothukudi, manufacturing PP Corrugated Sheets, Sunpack Boards, Layer Pads, and Floor Protection Sheets for port export, agro-processing, and manufacturing across Thoothukudi, Madurai, and Tirunelveli.',
+    'Direct factory-gate PP corrugated sheets, Sunpack boards, export layer pads & floor protection manufactured in Thoothukudi for Madurai & Tirunelveli.',
   path: '/locations/thoothukudi',
-  twitterDescription:
-    'Direct factory gate supply of PP fluted sheets, export layer pads, and Sunpack printing sheets in Thoothukudi, Madurai, and Tirunelveli.',
 });
 
 const products = buildLocationProducts([

@@ -10,10 +10,8 @@ import { CtaBanner } from '@/components/shared/CtaBanner';
 export const metadata: Metadata = buildPublicMetadata({
   title: 'PP Corrugated Sheet Manufacturer in Coimbatore',
   description:
-    'Twinplast Polymers manufactures heavy-duty PP Corrugated Sheets, Sunpack Boards, Layer Pads, and Floor Protection Sheets for pump, engineering, textile machinery, and automotive industries in Coimbatore, Tiruppur, and Erode.',
+    'Heavy-duty PP corrugated, Sunpack, layer pad & floor protection sheets supplied directly to engineering, pump & textile hubs in Coimbatore and Tiruppur.',
   path: '/locations/coimbatore',
-  twitterDescription:
-    'Twinplast Polymers supplies industrial PP fluted sheets and protective packaging to Coimbatore engineering and manufacturing clusters.',
 });
 
 const products = buildLocationProducts([

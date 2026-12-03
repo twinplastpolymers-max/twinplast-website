@@ -3,7 +3,14 @@ import Link from 'next/link';
 import { ChevronRight } from 'lucide-react';
 import { createPublicClient } from '@/lib/supabase/public';
 import { getSiteUrl } from '@/lib/site';
-import { BRAND_NAME, LEGAL_COMPANY_NAME, buildPublicMetadata } from '@/lib/seo';
+import {
+  BRAND_NAME,
+  DEFAULT_OG_IMAGE_PATH,
+  LEGAL_COMPANY_NAME,
+  PRIMARY_PLANT_ADDRESS,
+  buildOrganizationLogoSchema,
+  buildPublicMetadata,
+} from '@/lib/seo';
 import { JsonLd } from '@/components/shared/JsonLd';
 import { getOptimizedImageUrl } from '@/lib/cloudinary';
 import { HomepageMedia, ManufacturingStep, HomepageSection, MarketRegionItem, Certification } from '@/types';
@@ -21,7 +28,7 @@ export const revalidate = 300;
 export const metadata: Metadata = buildPublicMetadata({
   title: 'About Twinplast Polymers | PP Corrugated Sheet Manufacturer',
   description:
-    'Learn about Twinplast Polymers (Twinplast Polymers Private Limited), an ISO 9001:2015 certified PP Corrugated Sheet and polypropylene products manufacturer in Thoothukudi, Tamil Nadu, India.',
+    'Learn about Twinplast Polymers, an ISO 9001:2015 certified PP corrugated sheet manufacturer in Thoothukudi, Tamil Nadu serving South India & exports.',
   path: '/about',
   absoluteTitle: true,
 });
@@ -163,8 +170,10 @@ export default async function AboutPage() {
 
     if (settingRes) {
       const settings = settingRes as Array<{ key: string; value: unknown }>;
-      const pPhone = settings.find((s) => s.key === 'public_phone')?.value;
-      const pEmail = settings.find((s) => s.key === 'public_email')?.value;
+      const pPhone = settings.find((s) => s.key === 'primary_phone' || s.key === 'public_phone')?.value;
+      const pEmail = settings.find(
+        (s) => s.key === 'official_email' || s.key === 'primary_email' || s.key === 'public_email'
+      )?.value;
       const pAddr = settings.find((s) => s.key === 'public_address')?.value;
 
       if (typeof pPhone === 'string' && pPhone.trim()) publicPhone = pPhone.trim();
@@ -175,24 +184,36 @@ export default async function AboutPage() {
     // Graceful fallback
   }
 
+  const aboutPageSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'AboutPage',
+    '@id': `${getSiteUrl('/about')}#aboutpage`,
+    name: `About ${BRAND_NAME} | PP Corrugated Sheet Manufacturer`,
+    url: getSiteUrl('/about'),
+    isPartOf: {
+      '@id': `${getSiteUrl('/')}#website`,
+    },
+    about: {
+      '@id': `${getSiteUrl('/')}#organization`,
+    },
+  };
+
   const localBusinessSchema = {
     '@context': 'https://schema.org',
     '@type': 'LocalBusiness',
     '@id': `${getSiteUrl('/')}#localbusiness`,
     name: BRAND_NAME,
     legalName: LEGAL_COMPANY_NAME,
-    url: getSiteUrl('/about'),
-    logo: getSiteUrl('/logo.png'),
+    url: getSiteUrl('/'),
+    logo: buildOrganizationLogoSchema(),
+    image: getSiteUrl(DEFAULT_OG_IMAGE_PATH),
     description: 'ISO 9001:2015 certified polypropylene (PP) corrugated sheet manufacturing facility operating in South Silukkanpatti, Thoothukudi, Tamil Nadu, India.',
     telephone: publicPhone || undefined,
     email: publicEmail || undefined,
+    areaServed: ['Tamil Nadu', 'Kerala', 'Karnataka', 'India'],
     address: {
-      '@type': 'PostalAddress',
-      streetAddress: publicAddress || 'SF.NO.1/2A1, South Sillukanpatti Village, Milavittan',
-      addressLocality: 'Thoothukudi',
-      addressRegion: 'Tamil Nadu',
-      postalCode: '628101',
-      addressCountry: 'IN',
+      ...PRIMARY_PLANT_ADDRESS,
+      streetAddress: publicAddress || PRIMARY_PLANT_ADDRESS.streetAddress,
     },
     parentOrganization: {
       '@id': `${getSiteUrl('/')}#organization`,
@@ -220,7 +241,7 @@ export default async function AboutPage() {
 
   return (
     <div className="flex flex-col w-full bg-white text-slate-900 font-sans">
-      <JsonLd data={[localBusinessSchema, breadcrumbSchema]} />
+      <JsonLd data={[aboutPageSchema, localBusinessSchema, breadcrumbSchema]} />
 
       {/* Page Header Banner */}
       <section className="bg-slate-900 text-white py-10 sm:py-14 px-4 sm:px-6 lg:px-8 border-b border-slate-800">

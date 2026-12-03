@@ -9,7 +9,7 @@ import { CtaBanner } from '@/components/shared/CtaBanner';
 export const metadata: Metadata = buildPublicMetadata({
   title: 'PP Corrugated Sheet Supply Locations in South India',
   description:
-    'Twinplast Polymers manufactures and supplies PP Corrugated, Sunpack, Hollow, Floor Protection and Layer Pad sheets across Tamil Nadu, Kerala, Karnataka and India.',
+    'Twinplast Polymers manufactures and supplies PP corrugated, Sunpack, hollow, layer pad & floor protection sheets across Tamil Nadu, Kerala & Karnataka.',
   path: '/locations',
 });
 
