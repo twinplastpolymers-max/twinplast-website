@@ -39,6 +39,7 @@ export const metadata: Metadata = buildPublicMetadata({
   description: HOME_DESCRIPTION,
   path: '/',
   absoluteTitle: true,
+  preserveDescription: true,
 });
 
 export default async function HomePage() {

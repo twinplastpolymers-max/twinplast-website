@@ -42,16 +42,17 @@ export const metadata: Metadata = {
   alternates: {
     canonical: getSiteUrl("/"),
   },
+  // Favicon for Google Search + browsers. Google needs a square icon, multiple of 48px,
+  // declared in the homepage <head>. Keep these URLs STABLE — changing them resets
+  // Google's favicon crawl. All files live in /public (no app/favicon.ico, which would
+  // inject a duplicate hashed /favicon.ico?xxxx link).
   icons: {
     icon: [
-      { url: "/favicon.ico", sizes: "any" },
-      { url: "/favicon-48x48.png", sizes: "48x48", type: "image/png" },
       { url: "/favicon-96x96.png", sizes: "96x96", type: "image/png" },
+      { url: "/favicon-48x48.png", sizes: "48x48", type: "image/png" },
       { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
-      { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
-      { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
+      { url: "/favicon.ico", sizes: "16x16 32x32 48x48 64x64 128x128", type: "image/x-icon" },
     ],
-    shortcut: "/favicon.ico",
     apple: [
       { url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
     ],
