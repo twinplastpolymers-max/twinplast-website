@@ -4,9 +4,17 @@ import { getSiteUrl } from '@/lib/site';
 export const BRAND_NAME = 'Twinplast Polymers';
 export const LEGAL_COMPANY_NAME = 'Twinplast Polymers Private Limited';
 export const PRIMARY_SEO_POSITIONING = 'PP Corrugated Sheet Manufacturer in Tamil Nadu';
+/** Client-approved homepage description. Do not shorten or reword. */
 export const DEFAULT_SEO_DESCRIPTION =
-  'Twinplast Polymers is an ISO 9001:2015 PP corrugated sheet manufacturer in Tamil Nadu supplying Sunpack, hollow sheets, layer pads & floor protection.';
+  'Twinplast Polymers is a PP Corrugated Sheet manufacturer and supplier in Tamil Nadu, specializing in PP corrugated sheets, layer pads, hollow sheets, Sunpack sheets and customized polypropylene products.';
 export const DEFAULT_OG_IMAGE_PATH = '/og-image.png';
+
+/**
+ * Last date the static (code-managed) pages changed. Used as the sitemap `lastmod`
+ * floor so Google sees code deployments, not only Supabase row edits.
+ * Bump this whenever you deploy a meaningful change to static page content/metadata.
+ */
+export const STATIC_CONTENT_LAST_MODIFIED = new Date('2026-12-07T00:00:00+05:30');
 
 export const PRIMARY_PLANT_ADDRESS = {
   '@type': 'PostalAddress',
@@ -36,6 +44,8 @@ interface PublicMetadataOptions {
   path: string;
   /** Set true when `title` already includes the brand name so root `title.template` is not appended twice. */
   absoluteTitle?: boolean;
+  /** Set true to output the description exactly as given (no 160-char truncation). */
+  preserveDescription?: boolean;
   type?: 'website' | 'article';
   imageUrl?: string;
   imageAlt?: string;
@@ -68,6 +78,7 @@ export function buildPublicMetadata({
   description,
   path,
   absoluteTitle = false,
+  preserveDescription = false,
   type = 'website',
   imageUrl,
   imageAlt = `${BRAND_NAME} — ${PRIMARY_SEO_POSITIONING}`,
@@ -82,8 +93,12 @@ export function buildPublicMetadata({
     : `${title} | ${BRAND_NAME}`;
   const resolvedImage = imageUrl || getSiteUrl(DEFAULT_OG_IMAGE_PATH);
   const isDefaultOgImage = !imageUrl;
-  const safeDescription = normalizeMetaDescription(description, 160);
-  const safeTwitterDescription = normalizeMetaDescription(twitterDescription || description, 160);
+  const descriptionMaxLength = preserveDescription ? Number.POSITIVE_INFINITY : 160;
+  const safeDescription = normalizeMetaDescription(description, descriptionMaxLength);
+  const safeTwitterDescription = normalizeMetaDescription(
+    twitterDescription || description,
+    descriptionMaxLength
+  );
 
   return {
     title: absoluteTitle ? { absolute: title } : title,

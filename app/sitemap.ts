@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { getSiteUrl } from '@/lib/site';
+import { STATIC_CONTENT_LAST_MODIFIED } from '@/lib/seo';
 import { createPublicClient } from '@/lib/supabase/public';
 
 // Revalidate sitemap every 1 hour (3600 seconds) via Next.js ISR for fast CDN delivery to Googlebot
@@ -171,8 +172,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     console.error('[Sitemap] Unexpected error during sitemap generation:', err);
   }
 
-  const homeLastMod = latestDate([latestSectionDate, latestProductDate, latestSolutionDate, latestSettingsDate]);
-  const aboutLastMod = latestDate([latestSectionDate, latestSettingsDate]);
+  // STATIC_CONTENT_LAST_MODIFIED makes code deployments visible to Google (not just DB edits).
+  const homeLastMod = latestDate([
+    STATIC_CONTENT_LAST_MODIFIED,
+    latestSectionDate,
+    latestProductDate,
+    latestSolutionDate,
+    latestSettingsDate,
+  ]);
+  const aboutLastMod = latestDate([STATIC_CONTENT_LAST_MODIFIED, latestSectionDate, latestSettingsDate]);
 
   const staticRoutes: MetadataRoute.Sitemap = [
     {
